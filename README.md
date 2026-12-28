@@ -53,6 +53,21 @@ Phase 3 provides:
 - Server-side authorization
 - Password, passkey, and 2FA database support
 
+## Core Academic Modules
+
+Phase 4 provides:
+
+- Student search, pagination, registration, editing, and archival
+- Private profile image upload validation
+- Unique generated student numbers
+- Teacher search, registration, and archival
+- Unique generated employee numbers
+- Guardian registration and student linking
+- Academic year activation
+- Classes, sections, and subjects
+- Duplicate-safe, capacity-aware student enrollment
+- Promotion that preserves prior enrollment history
+
 Useful commands:
 
 ```powershell

@@ -42,7 +42,7 @@ class StudentManagementTest extends TestCase
     public function test_student_cannot_view_directory_without_permission(): void
     {
         $this->seed(RolePermissionSeeder::class);
-        $student = User::factory()->create();
+        $student = User::factory()->create(['is_active' => true]);
         $student->assignRole(UserRole::Student->value);
 
         $this->actingAs($student)
