@@ -79,6 +79,17 @@ Phase 5 provides:
 - Transactional payment recording with outstanding-balance protection
 - Targetable notice records
 
+## Audit, Reports, and Background Work
+
+Phase 6 provides:
+
+- Append-only audit log records
+- Event-driven audit logging
+- Audit log search and access control
+- CSV student report export
+- Operational summary reports
+- Queue-ready report and notification classes
+
 Useful commands:
 
 ```powershell

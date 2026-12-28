@@ -4,9 +4,8 @@ namespace App\Listeners;
 
 use App\Events\SensitiveActionPerformed;
 use App\Models\AuditLog;
-use Illuminate\Contracts\Queue\ShouldQueue;
 
-class StoreAuditLog implements ShouldQueue
+class StoreAuditLog
 {
     public function handle(SensitiveActionPerformed $event): void
     {
