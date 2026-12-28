@@ -6,6 +6,8 @@ use App\Livewire\Teachers\TeacherDirectory;
 use App\Livewire\Guardians\GuardianDirectory;
 use App\Livewire\Academics\AcademicManager;
 use App\Livewire\Operations\OperationsManager;
+use App\Livewire\Audit\AuditLogViewer;
+use App\Livewire\Reports\ReportsDashboard;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +46,14 @@ Route::middleware(['auth', 'active.account'])->group(function () {
 
     Route::get('/operations', OperationsManager::class)
         ->name('operations.index');
+
+    Route::get('/audit-logs', AuditLogViewer::class)
+        ->middleware('can:audit-logs.view')
+        ->name('audit-logs.index');
+
+    Route::get('/reports', ReportsDashboard::class)
+        ->middleware('can:reports.view')
+        ->name('reports.index');
 
     Route::post('/logout', function () {
         $user = Auth::user();

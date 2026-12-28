@@ -30,7 +30,7 @@
                             <a href="{{ route('operations.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Attendance</a>
                         @endcan
                         @can('reports.view')
-                            <a href="#" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Reports</a>
+                            <a href="{{ route('reports.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Reports</a>
                         @endcan
                         @can('users.manage')
                             <a href="{{ route('guardians.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Guardians</a>
