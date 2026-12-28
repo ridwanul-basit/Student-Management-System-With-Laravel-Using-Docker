@@ -27,7 +27,7 @@
                             <a href="{{ route('teachers.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Teachers</a>
                         @endcan
                         @can('attendance.view')
-                            <a href="#" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Attendance</a>
+                            <a href="{{ route('operations.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Attendance</a>
                         @endcan
                         @can('reports.view')
                             <a href="#" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Reports</a>

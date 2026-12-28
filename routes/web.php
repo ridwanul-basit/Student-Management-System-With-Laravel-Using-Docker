@@ -5,6 +5,7 @@ use App\Livewire\Students\StudentDirectory;
 use App\Livewire\Teachers\TeacherDirectory;
 use App\Livewire\Guardians\GuardianDirectory;
 use App\Livewire\Academics\AcademicManager;
+use App\Livewire\Operations\OperationsManager;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,9 @@ Route::middleware(['auth', 'active.account'])->group(function () {
     Route::get('/academics', AcademicManager::class)
         ->middleware('can:settings.manage')
         ->name('academics.index');
+
+    Route::get('/operations', OperationsManager::class)
+        ->name('operations.index');
 
     Route::post('/logout', function () {
         $user = Auth::user();

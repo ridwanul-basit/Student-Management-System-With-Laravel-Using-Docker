@@ -28,7 +28,10 @@ return new class extends Migration
                 'section_id',
                 'attendance_date',
             ], 'student_daily_attendance_unique');
-            $table->index(['academic_year_id', 'class_id', 'section_id', 'attendance_date']);
+            $table->index(
+                ['academic_year_id', 'class_id', 'section_id', 'attendance_date'],
+                'attendance_lookup_index',
+            );
         });
 
         Schema::create('examinations', function (Blueprint $table) {
@@ -64,7 +67,10 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->unique(['name', 'minimum_percentage', 'maximum_percentage', 'grade']);
+            $table->unique(
+                ['name', 'minimum_percentage', 'maximum_percentage', 'grade'],
+                'grading_scale_range_unique',
+            );
         });
 
         Schema::create('marks', function (Blueprint $table) {
