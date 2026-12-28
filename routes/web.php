@@ -2,6 +2,7 @@
 
 use App\Livewire\Auth\Login;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -21,6 +22,18 @@ Route::middleware(['auth', 'active.account'])->group(function () {
     })->name('dashboard');
 
     Route::post('/logout', function () {
+        $user = Auth::user();
+        DB::table('login_history')->insert([
+            'user_id' => $user?->id,
+            'email' => $user?->email ?? '',
+            'ip_address' => request()->ip(),
+            'user_agent' => substr((string) request()->userAgent(), 0, 255),
+            'event' => 'logout',
+            'occurred_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
         Auth::logout();
         request()->session()->invalidate();
         request()->session()->regenerateToken();
