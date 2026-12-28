@@ -40,6 +40,19 @@ The application is available at:
 - MySQL: internal only
 - Redis: internal only
 
+## Authentication and Roles
+
+Phase 3 provides:
+
+- Livewire login and logout
+- Account activation checks
+- Fortify authentication features
+- Login throttling
+- Login history metadata
+- Spatie role and permission seeding
+- Server-side authorization
+- Password, passkey, and 2FA database support
+
 Useful commands:
 
 ```powershell
