@@ -68,6 +68,17 @@ Phase 4 provides:
 - Duplicate-safe, capacity-aware student enrollment
 - Promotion that preserves prior enrollment history
 
+## Operational Modules
+
+Phase 5 provides:
+
+- Daily attendance uniqueness for student/class/section/date
+- Examination and subject scheduling
+- Configurable grading and GPA point calculation
+- Fee categories and student fee balances
+- Transactional payment recording with outstanding-balance protection
+- Targetable notice records
+
 Useful commands:
 
 ```powershell

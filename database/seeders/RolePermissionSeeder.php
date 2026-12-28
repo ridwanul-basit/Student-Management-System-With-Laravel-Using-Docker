@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Enums\PermissionName;
 use App\Enums\UserRole;
+use App\Models\GradingScale;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -14,6 +15,16 @@ class RolePermissionSeeder extends Seeder
     public function run(): void
     {
         app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        GradingScale::updateOrCreate(
+            [
+                'name' => 'Default',
+                'minimum_percentage' => 80,
+                'maximum_percentage' => 100,
+                'grade' => 'A',
+            ],
+            ['grade_point' => 4],
+        );
 
         foreach (PermissionName::cases() as $permission) {
             Permission::findOrCreate($permission->value, 'web');
