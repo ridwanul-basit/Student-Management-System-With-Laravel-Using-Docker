@@ -32,6 +32,12 @@
                         @can('reports.view')
                             <a href="#" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Reports</a>
                         @endcan
+                        @can('users.manage')
+                            <a href="{{ route('guardians.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Guardians</a>
+                        @endcan
+                        @can('settings.manage')
+                            <a href="{{ route('academics.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Academic Setup</a>
+                        @endcan
                     </nav>
                     <div class="border-t border-slate-200 p-4">
                         <p class="mb-2 truncate px-3 text-xs text-slate-500">{{ auth()->user()->email }}</p>
