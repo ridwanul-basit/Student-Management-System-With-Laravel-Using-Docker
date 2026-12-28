@@ -3,7 +3,10 @@
 namespace App\Providers;
 
 use App\Enums\UserRole;
+use App\Events\SensitiveActionPerformed;
+use App\Listeners\StoreAuditLog;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,5 +27,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::before(function ($user, string $ability) {
             return $user->hasRole(UserRole::SuperAdmin->value) ? true : null;
         });
+
+        Event::listen(SensitiveActionPerformed::class, StoreAuditLog::class);
     }
 }
