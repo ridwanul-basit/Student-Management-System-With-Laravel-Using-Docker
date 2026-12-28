@@ -38,6 +38,9 @@
                         @can('settings.manage')
                             <a href="{{ route('academics.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Academic Setup</a>
                         @endcan
+                        @can('audit-logs.view')
+                            <a href="{{ route('audit-logs.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Audit Logs</a>
+                        @endcan
                     </nav>
                     <div class="border-t border-slate-200 p-4">
                         <p class="mb-2 truncate px-3 text-xs text-slate-500">{{ auth()->user()->email }}</p>
