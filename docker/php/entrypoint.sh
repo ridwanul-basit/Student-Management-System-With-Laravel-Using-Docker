@@ -16,4 +16,10 @@ if [ -f artisan ] && [ -f .env ]; then
     gosu app php artisan storage:link --force >/dev/null 2>&1 || true
 fi
 
+if [ "$1" = "php-fpm" ]; then
+    sed -i 's/^user = .*/user = app/' /usr/local/etc/php-fpm.d/www.conf
+    sed -i 's/^group = .*/group = app/' /usr/local/etc/php-fpm.d/www.conf
+    exec "$@"
+fi
+
 exec gosu app "$@"
