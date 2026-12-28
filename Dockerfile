@@ -44,7 +44,7 @@ WORKDIR /var/www/html
 COPY . .
 
 RUN if [ -f composer.json ]; then \
-        composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts; \
+        composer install --prefer-dist --no-interaction --optimize-autoloader --no-scripts; \
     fi \
     && chown -R app:app /var/www/html
 
