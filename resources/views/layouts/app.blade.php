@@ -21,10 +21,10 @@
                     <nav class="flex-1 space-y-1 p-4 text-sm" aria-label="Primary navigation">
                         <a href="/dashboard" class="block rounded-lg bg-blue-50 px-3 py-2 font-medium text-blue-700">Dashboard</a>
                         @can('students.view')
-                            <a href="#" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Students</a>
+                            <a href="{{ route('students.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Students</a>
                         @endcan
                         @can('teachers.view')
-                            <a href="#" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Teachers</a>
+                            <a href="{{ route('teachers.index') }}" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Teachers</a>
                         @endcan
                         @can('attendance.view')
                             <a href="#" class="block rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-100">Attendance</a>

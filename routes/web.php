@@ -1,6 +1,9 @@
 <?php
 
 use App\Livewire\Auth\Login;
+use App\Livewire\Students\StudentDirectory;
+use App\Livewire\Teachers\TeacherDirectory;
+use App\Livewire\Guardians\GuardianDirectory;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +23,18 @@ Route::middleware(['auth', 'active.account'])->group(function () {
             'slot' => view('dashboard'),
         ]);
     })->name('dashboard');
+
+    Route::get('/students', StudentDirectory::class)
+        ->middleware('can:students.view')
+        ->name('students.index');
+
+    Route::get('/teachers', TeacherDirectory::class)
+        ->middleware('can:teachers.view')
+        ->name('teachers.index');
+
+    Route::get('/guardians', GuardianDirectory::class)
+        ->middleware('can:students.view')
+        ->name('guardians.index');
 
     Route::post('/logout', function () {
         $user = Auth::user();
