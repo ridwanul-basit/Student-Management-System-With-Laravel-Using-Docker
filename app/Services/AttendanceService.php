@@ -17,7 +17,7 @@ class AttendanceService
         string $date,
         string $status,
         ?string $remarks,
-        int $recordedBy,
+        ?int $recordedBy,
     ): Attendance {
         return DB::transaction(function () use ($student, $academicYearId, $classId, $sectionId, $date, $status, $remarks, $recordedBy) {
             $exists = Attendance::query()

@@ -13,6 +13,7 @@ use App\Models\SchoolClass;
 use App\Models\Section;
 use App\Models\Student;
 use App\Models\StudentFee;
+use App\Models\User;
 use App\Services\AttendanceService;
 use App\Services\GradeService;
 use App\Services\PaymentService;
@@ -37,7 +38,7 @@ class OperationalModulesTest extends TestCase
             '2026-09-01',
             'present',
             null,
-            1,
+            null,
         );
 
         $this->expectException(ValidationException::class);
@@ -49,7 +50,7 @@ class OperationalModulesTest extends TestCase
             '2026-09-01',
             'late',
             null,
-            1,
+            null,
         );
     }
 
@@ -111,6 +112,7 @@ class OperationalModulesTest extends TestCase
 
     public function test_payment_cannot_exceed_outstanding_balance(): void
     {
+        $user = User::factory()->create();
         $student = Student::create([
             'student_number' => 'SMS-2026-0001',
             'first_name' => 'Test',
@@ -149,7 +151,7 @@ class OperationalModulesTest extends TestCase
         $this->expectException(ValidationException::class);
         app(PaymentService::class)->recordPayment(
             $studentFee,
-            1,
+            $user->id,
             '1000.00',
             'cash',
         );
